@@ -61,8 +61,8 @@ libmodsecurity v3 one line with the `logdata` of the last target only
 **Status:** Core
 
 **Semantics.** With `SecAuditEngine On` every transaction produces an audit entry. With
-`RelevantOnly` an entry is produced when at least one matched rule carried `auditlog`
-(explicitly or inherited from `SecDefaultAction`) and not `noauditlog`, or when the
+`RelevantOnly` an entry is produced when at least one matched rule did not carry
+`noauditlog` (explicitly or inherited from `SecDefaultAction`), or when the
 response status matches `SecAuditLogRelevantStatus`. With `Off` none is produced.
 `ctl:auditEngine` overrides the mode for one transaction. `nolog` implies `noauditlog`
 unless `auditlog` is given explicitly (`08-actions.md#nolog`). The two relevance triggers
