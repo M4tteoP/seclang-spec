@@ -76,13 +76,14 @@ an inherited `noauditlog` in place.
 
 **Divergence notes.** ModSecurity v2 (`apache2/re.c`, `auditlog` defaults to on) and
 libmodsecurity v3 (`src/audit_log/audit_log.cc`, saves unless every message carries
-`noauditlog`) treat a match as relevant unless `noauditlog` is set; Coraza 3.8.1
-(`transaction.go`) requires `auditlog` explicitly or via `SecDefaultAction`, and when
-`SecAuditLogRelevantStatus` is configured it additionally requires the status to match
-(AND, not OR; Coraza issue 1576). Within one action list, ModSecurity v2
-(`apache2/re_actions.c`, `msre_action_nolog_init` clears `auditlog`) and libmodsecurity v3
-(`src/actions/no_log.cc`, `NoLog::evaluate` clears `m_saveMessage`) let the last of
-`auditlog` and `nolog` win, so `auditlog,nolog` does not mark the transaction there. Relevance is not observable through the test schema,
+`noauditlog`) follow this section, except that within one action list they let the later of
+`auditlog` and `nolog` win, so `auditlog,nolog` does not mark the transaction there (v2
+`apache2/re_actions.c`, `msre_action_nolog_init` clears `auditlog`; v3
+`src/actions/no_log.cc`, `NoLog::evaluate` clears `m_saveMessage`). Coraza follows this
+section from corazawaf/coraza#1824 on; Coraza 3.8.1 (`transaction.go`) requires `auditlog`
+explicitly or via `SecDefaultAction`, lets `log` override an inherited `noauditlog`, and
+when `SecAuditLogRelevantStatus` is configured it additionally requires the status to match
+(AND, not OR; Coraza issue 1576). Relevance is not observable through the test schema,
 because adapters force `SecAuditEngine On` for a profile that asserts on the audit log, so
 this is recorded in `compat/known-gaps.md` only.
 
